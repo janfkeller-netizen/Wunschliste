@@ -59,6 +59,16 @@ a.shop{display:inline-block;padding:7px 12px;border-radius:8px;background:var(--
 .sheet h3{margin:0}.sheet label{margin:0}
 .sheet input{width:100%;margin-top:4px;padding:9px 11px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
 .err{color:var(--tag);margin:0;min-height:1.2em}.row2{display:flex;justify-content:flex-end;gap:8px}
+.pf{flex:1 1 280px}.pr{display:flex;align-items:center;gap:8px}.pr input{width:100%;padding:10px 12px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}.pf input[type=range]{margin-top:8px}
+.dual{position:relative;height:28px;margin-top:8px}
+.dual .rail,.dual .fill{position:absolute;top:12px;height:4px;border-radius:2px}
+.dual .rail{left:0;right:0;background:var(--line)}
+.dual .fill{background:var(--accent)}
+.dual input[type=range]{position:absolute;left:0;top:0;width:100%;height:28px;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none}
+.dual input[type=range]::-webkit-slider-runnable-track{background:none;height:28px}
+.dual input[type=range]::-moz-range-track{background:none}
+.dual input[type=range]::-webkit-slider-thumb{pointer-events:auto;-webkit-appearance:none;appearance:none;box-sizing:border-box;width:22px;height:22px;margin-top:3px;border-radius:50%;background:var(--accent);border:4px solid var(--card);box-shadow:0 0 0 1px var(--accent);cursor:pointer}
+.dual input[type=range]::-moz-range-thumb{pointer-events:auto;box-sizing:border-box;width:22px;height:22px;border-radius:50%;background:var(--accent);border:4px solid var(--card);box-shadow:0 0 0 1px var(--accent);cursor:pointer}
 </style>
 <style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style></head>
 <body>
@@ -77,7 +87,11 @@ a.shop{display:inline-block;padding:7px 12px;border-radius:8px;background:var(--
         <option value="desc">Preis absteigend</option>
         <option value="name">Name A–Z</option>
       </select></div>
-    <div class="mid"><label for="max">Höchstpreis: <strong id="maxv"></strong></label><input id="max" type="range" min="0" step="25" max="1025"></div>
+    <div class="pf"><label for="pmin">Preis: <strong id="pv"></strong></label>
+      <div class="pr"><input id="pmin" type="text" inputmode="decimal" placeholder="von" aria-label="Mindestpreis in Euro"><span>bis</span><input id="pmax" type="text" inputmode="decimal" placeholder="unbegrenzt" aria-label="Höchstpreis in Euro"><span>€</span></div>
+      <div class="dual"><div class="rail"></div><div class="fill" id="fill"></div>
+        <input id="rmin" type="range" min="0" max="1005" step="5" value="0" aria-label="Mindestpreis, Regler">
+        <input id="rmax" type="range" min="0" max="1005" step="5" value="1005" aria-label="Höchstpreis, Regler"></div></div>
   </div>
   <div><label id="catl">Kategorie</label><div class="chips" id="chips" role="group" aria-labelledby="catl"></div></div>
 </section>
@@ -94,9 +108,12 @@ WISHES.forEach((w,i)=>w.id="w"+i);let nextId=WISHES.length;
 const $=id=>document.getElementById(id);
 const eur=n=>n.toLocaleString("de-DE",{style:"currency",currency:"EUR",maximumFractionDigits:0});
 const getCats=()=>[...new Set(WISHES.map(w=>w.cat))].sort((a,b)=>a.localeCompare(b,"de"));
-const TOP=1000, LIMIT=TOP+25;
+const num=v=>{v=String(v).trim().replace(",",".");if(v==="")return null;const n=Number(v);return n>=0?n:null};
+const eur2=n=>n.toLocaleString("de-DE",{style:"currency",currency:"EUR",minimumFractionDigits:0,maximumFractionDigits:2});
+function fillBar(){const a=+$("rmin").value/1005,b=+$("rmax").value/1005,f=$("fill");f.style.left="calc(11px + (100% - 22px) * "+a+")";f.style.width="calc((100% - 22px) * "+Math.max(0,b-a)+")";$("rmin").style.zIndex=a>.5?3:1;$("rmax").style.zIndex=2}
+function range(){let lo=num($("pmin").value)??0,hi=num($("pmax").value);if(hi!==null&&hi<lo){[lo,hi]=[hi,lo]}return [lo,hi]}
 let active=new Set();
-$("max").max=LIMIT;$("max").value=LIMIT;
+
 
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function safeUrl(u){return /^https?:\/\//i.test(u)?u:""}
@@ -110,10 +127,10 @@ $("chips").addEventListener("click",e=>{
 });
 
 function render(){
-  const q=$("q").value.trim().toLowerCase(), max=+$("max").value, s=$("sort").value;
-  $("maxv").textContent=max>=LIMIT?"über 1.000 € (alle)":eur(max);
+  const q=$("q").value.trim().toLowerCase(), s=$("sort").value;
+  const [lo,hi]=range();fillBar();$("pv").textContent=(lo===0&&hi===null)?"alle Preise":eur2(lo)+" bis "+(hi===null?"unbegrenzt":eur2(hi));
   let list=WISHES.filter(w=>
-    (w.price==null||max>=LIMIT||w.price<=max) && (!active.size||active.has(w.cat)) &&
+    (w.price==null||(w.price>=lo&&(hi===null||w.price<=hi))) && (!active.size||active.has(w.cat)) &&
     (!q||(w.name+" "+w.cat+" "+w.note).toLowerCase().includes(q)));
   const by={asc:(a,b)=>(a.price??1e9)-(b.price??1e9),desc:(a,b)=>(b.price??-1)-(a.price??-1),name:(a,b)=>a.name.localeCompare(b.name,"de")};
   list.sort((a,b)=>(a.done?1:0)-(b.done?1:0)||by[s](a,b));
@@ -132,9 +149,12 @@ function render(){
   }).join("");
 }
 $("q").addEventListener("input",render);
-$("max").addEventListener("input",render);
+$("rmin").addEventListener("input",()=>{const v=+$("rmin").value;$("pmin").value=v?String(v):"";const h=num($("pmax").value);if(h!==null&&v>h){$("pmax").value=String(v);$("rmax").value=Math.min(v,1005)}render()});
+$("rmax").addEventListener("input",()=>{const v=+$("rmax").value;$("pmax").value=v>=1005?"":String(v);const l=num($("pmin").value)??0;if(v<l){$("pmin").value=v?String(v):"";$("rmin").value=v}render()});
+$("pmin").addEventListener("input",()=>{$("rmin").value=Math.min(num($("pmin").value)??0,1005);render()});
+$("pmax").addEventListener("input",()=>{const n=num($("pmax").value);$("rmax").value=n===null?1005:Math.min(n,1005);render()});
 $("sort").addEventListener("change",render);
-$("reset").addEventListener("click",()=>{active.clear();$("q").value="";$("max").value=LIMIT;$("sort").value="asc";drawChips();render()});
+$("reset").addEventListener("click",()=>{active.clear();$("q").value="";$("pmin").value="";$("pmax").value="";$("rmin").value=0;$("rmax").value=1005;$("sort").value="asc";drawChips();render()});
 const editing=false;function actions(){return ""}
 drawChips();render();
 </script>
