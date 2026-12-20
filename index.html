@@ -1,25 +1,21 @@
 <!DOCTYPE html>
-<html lang="de" data-theme="dark" data-viewer-font="system" style="color-scheme: dark;"><head>
+<html lang="de" data-theme="dark" data-viewer-font="system"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jans Wunschzettel</title>
 <meta name="claude:search" content="Interaktiver Wunschzettel zum Durchstöbern. Man filtert die Wünsche nach Suchbegriff, Kategorie und Höchstpreis und sortiert sie nach Preis, Name oder Wichtigkeit. Die Wünsche sehen aus wie Geschenkanhänger. Auch bekannt als Geschenkliste oder Wishlist.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Nunito:wght@400;600;800&amp;display=swap">
 <style>
 :root{
-  --bg:#eef1f5; --card:#ffffff; --ink:#1b2433; --muted:#5b6678; --line:#d5dbe5;
-  --accent:#0f6b63; --accent-ink:#ffffff; --tag:#c8372d; --chip:#e3e8ef;
+  --bg:#f4ebdc; --card:#fbf6ea; --ink:#3a2f26; --muted:#6f6254; --line:#e0d3bc;
+  --accent:#4a7a5f; --accent-ink:#fffaf0; --tag:#a8403a; --chip:#ebdfc8; --gold:#b08a3e; color-scheme:light;
   box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){--bg:#141a24;--card:#1e2633;--ink:#eef1f6;--muted:#9aa6ba;--line:#2f3a4d;--accent:#4fc3b6;--accent-ink:#0b1b19;--tag:#ff7a6e;--chip:#2a3447}
-}
-:root[data-theme="dark"]{--bg:#141a24;--card:#1e2633;--ink:#eef1f6;--muted:#9aa6ba;--line:#2f3a4d;--accent:#4fc3b6;--accent-ink:#0b1b19;--tag:#ff7a6e;--chip:#2a3447}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45}
 main{max-width:1000px;margin:0 auto;padding:28px 18px 60px}
-header h1{font-size:clamp(2rem,6vw,3.2rem);font-weight:800;letter-spacing:-.02em;margin:0 0 4px}
+header h1{font-family:"Fraunces",Georgia,serif;font-size:clamp(2rem,6vw,3.2rem);font-weight:700;letter-spacing:-.01em;margin:0 0 4px}
 header p{margin:0;color:var(--muted);max-width:52ch}
 .panel{margin:24px 0 18px;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:10px;display:grid;gap:14px}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
@@ -36,7 +32,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
 .gift{position:relative;background:var(--card);border:1px solid var(--line);border-radius:4px 22px 4px 22px;padding:22px 18px 16px;display:flex;flex-direction:column;gap:8px}
 .gift::before{content:"";position:absolute;top:10px;right:14px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--tag)}
-.gift h2{font-size:1.15rem;margin:0 28px 0 0;line-height:1.25}
+.gift h2{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.15rem;margin:0 28px 0 0;line-height:1.25}
 .cat{font-size:.85rem;color:var(--muted)}
 .note{margin:0;font-size:.95rem;color:var(--muted)}
 .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px dashed var(--line)}
@@ -69,15 +65,61 @@ a.shop{display:inline-block;padding:7px 12px;border-radius:8px;background:var(--
 .dual input[type=range]::-moz-range-track{background:none}
 .dual input[type=range]::-webkit-slider-thumb{pointer-events:auto;-webkit-appearance:none;appearance:none;box-sizing:border-box;width:22px;height:22px;margin-top:3px;border-radius:50%;background:var(--accent);border:4px solid var(--card);box-shadow:0 0 0 1px var(--accent);cursor:pointer}
 .dual input[type=range]::-moz-range-thumb{pointer-events:auto;box-sizing:border-box;width:22px;height:22px;border-radius:50%;background:var(--accent);border:4px solid var(--card);box-shadow:0 0 0 1px var(--accent);cursor:pointer}
+.hs{display:flex;gap:8px;margin-top:24px}.hs input{flex:1}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:16px}
+.tile{font:inherit;text-align:left;padding:18px 16px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:4px 18px 4px 18px;cursor:pointer;display:flex;flex-direction:column;gap:4px;min-height:92px}
+.tile strong{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.1rem}.tile span{color:var(--muted);font-size:.9rem}
+#back{margin-top:20px}
+header::after{content:"";display:block;height:8px;margin-top:16px;background:radial-gradient(circle at 6px 4px,var(--tag) 2.5px,transparent 3px) 0 0/36px 8px repeat-x,radial-gradient(circle at 18px 4px,var(--gold) 2.5px,transparent 3px) 0 0/36px 8px repeat-x,radial-gradient(circle at 30px 4px,var(--accent) 2.5px,transparent 3px) 0 0/36px 8px repeat-x}
+/* Farbschema: wird über die Variablen gesteuert */
+:root{--field:#f4ebdc;--cat:#fbf6ea;--t-bg:#3a2f26;--m-bg:#6f6254;--t-card:#3a2f26;--m-card:#6f6254;--t-cat:#3a2f26;--m-cat:#6f6254;--t-field:#3a2f26;--m-field:#6f6254}
+body{color:var(--t-bg)}
+header p,.bar,.empty{color:var(--m-bg)}
+.panel,.sheet,#editbar,.gift{color:var(--t-card)}
+label{color:var(--m-card)}
+.gift .cat,.gift .note{color:var(--m-card)}
+.tile,.chip,.mini{background:var(--cat);color:var(--t-cat)}
+.tile span,.badge{color:var(--m-cat)}
+.badge{background:var(--cat)}
+input[type=search],select,.pr input,.sheet input{background:var(--field);color:var(--t-field)}
+#colpanel{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(64px + env(safe-area-inset-bottom,0px));width:min(520px,calc(100% - 20px));max-height:60vh;overflow:auto;background:var(--card);color:var(--t-card);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:8px;z-index:6;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+#colpanel h3{margin:0}
+.colrow select{width:auto;max-width:55%}
+#colpanel .sh{margin:8px 0 0;font-size:1rem}
+.agrp{display:grid;gap:8px}
+#colpanel .hint{margin:0;font-size:.9rem;color:var(--m-card)}
+#colpanel .chk{display:flex;gap:8px;align-items:center;margin:0}
+#colpanel input[type=checkbox]{accent-color:var(--accent);width:auto}
+#colpanel .bs{display:inline-flex;gap:4px;align-items:center;margin:4px 8px 4px 0}
+#colpanel .rule{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#colpanel .rule select,#colpanel .rule input{width:auto;flex:1 1 110px;padding:7px 10px;font:inherit;color:var(--t-field);background:var(--field);border:1px solid var(--line);border-radius:8px}
+#colpanel input[type=text]{width:55%;padding:7px 10px;font:inherit;color:var(--t-field);background:var(--field);border:1px solid var(--line);border-radius:8px}
+.colrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0}
+.colrow input[type=color]{width:56px;height:34px;padding:0;border:1px solid var(--line);border-radius:8px;background:none;cursor:pointer}
+.gift.taken{filter:brightness(.72) saturate(.8);pointer-events:none;user-select:none}
+.gift.mine{outline:2px solid var(--accent);outline-offset:2px}
+.btn{font:inherit;font-weight:600;font-size:.9rem;padding:7px 12px;border:0;border-radius:8px;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.btn.sec{background:var(--cat);color:var(--t-cat);border:1px solid var(--line)}
+.btn:disabled{opacity:.6;cursor:wait}
+.how{margin:10px 0 0;max-width:60ch;font-size:.95rem}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:min(92%,460px);padding:10px 16px;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-weight:600;z-index:20;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+#toast[hidden]{display:none}
 </style>
-<style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style></head>
+</head>
 <body>
 <main>
 <header>
   <h1>Jans Wunschzettel</h1>
   <p>Stöbere in Ruhe: Suche, filtere nach Kategorie und Preis und sortiere die Wünsche.</p>
+<p class="how" id="how" hidden>Du möchtest etwas schenken? Tippe beim Wunsch auf „Reservieren“. Dann ist er 30 Minuten für dich gehalten, in dieser Zeit kannst du ihn als gekauft markieren. Danach wird er wieder frei.</p>
 </header>
 
+<section id="home" aria-label="Kategorien">
+  <div class="hs"><input id="hq" type="search" placeholder="Alle Wünsche durchsuchen" aria-label="Alle Wünsche durchsuchen"><button type="button" class="chip" id="hgo">Suchen</button></div>
+  <div class="tiles" id="tiles"></div>
+</section>
+<div id="listview" hidden="">
+<button class="link" id="back" type="button">← Zurück zu den Kategorien</button>
 <section class="panel" aria-label="Filter">
   <div class="row">
     <div class="grow"><label for="q">Suchen</label><input id="q" type="search" placeholder="Zum Beispiel Kopfhörer oder Buch"></div>
@@ -89,9 +131,9 @@ a.shop{display:inline-block;padding:7px 12px;border-radius:8px;background:var(--
       </select></div>
     <div class="pf"><label for="pmin">Preis: <strong id="pv"></strong></label>
       <div class="pr"><input id="pmin" type="text" inputmode="decimal" placeholder="von" aria-label="Mindestpreis in Euro"><span>bis</span><input id="pmax" type="text" inputmode="decimal" placeholder="unbegrenzt" aria-label="Höchstpreis in Euro"><span>€</span></div>
-      <div class="dual"><div class="rail"></div><div class="fill" id="fill"></div>
-        <input id="rmin" type="range" min="0" max="1005" step="5" value="0" aria-label="Mindestpreis, Regler">
-        <input id="rmax" type="range" min="0" max="1005" step="5" value="1005" aria-label="Höchstpreis, Regler"></div></div>
+      <div class="dual"><div class="rail"></div><div class="fill" id="fill" style="left: calc(0% + 11px); width: calc(100% - 22px);"></div>
+        <input id="rmin" type="range" min="0" max="1005" step="5" value="0" aria-label="Mindestpreis, Regler" style="z-index: 1;">
+        <input id="rmax" type="range" min="0" max="1005" step="5" value="1005" aria-label="Höchstpreis, Regler" style="z-index: 2;"></div></div>
   </div>
   <div><label id="catl">Kategorie</label><div class="chips" id="chips" role="group" aria-labelledby="catl"></div></div>
 </section>
@@ -99,12 +141,72 @@ a.shop{display:inline-block;padding:7px 12px;border-radius:8px;background:var(--
 <div class="bar"><span id="count" aria-live="polite"></span><button class="link" id="reset" type="button">Filter zurücksetzen</button></div>
 <section class="grid" id="grid" aria-label="Wünsche"></section>
 <div class="empty" id="empty" hidden="">Keine Treffer. Lockere die Filter oder setze sie zurück.</div>
+</div>
 </main>
 
+<script type="application/json" id="themedata">{"bg":"#deeddf","card":"#f2f8f2","cat":"#f2f8f2","field":"#e4f1e5","accent":"#457348","saved":[{"name":"Weihnachten","colors":{"bg":"#f4ebdc","card":"#fbf6ea","accent":"#4a7a5f","cat":"#fbf6ea","field":"#f4ebdc"}},{"name":"Erdbeere","colors":{"bg":"#8f2400","card":"#ffd6d6","accent":"#8f2400","cat":"#f9f3f0","field":"#f4e6e1"}},{"name":"Limette","colors":{"bg":"#deeddf","card":"#f2f8f2","cat":"#f2f8f2","field":"#e4f1e5","accent":"#457348"}}],"auto":{"mode":"off","source":"generated","pool":[],"bases":[],"style":"l","rules":[]}}</script>
 <script type="application/json" id="wishdata">[{"name":"Videospiele","price":12,"cat":"Technik & Gaming","note":"Zum Zeitvertreib. Die Auswahl steht auf meiner Steam-Wunschliste.","link":"https://store.steampowered.com/wishlist/profiles/76561199558111067/","plabel":"12–70 €"},{"name":"iPad Air","price":999,"cat":"Technik & Gaming","note":"Space Grau, 13 Zoll.","link":"https://www.apple.com/de/ipad-air/","plabel":"ab 999 €"},{"name":"Yamaha FC-3A Sustain-Pedal","price":85,"cat":"Technik & Gaming","note":"","link":"https://www.musicstore.de/de_DE/EUR/Yamaha-FC-3A-Fortepedal/art-SYN0002811-000"},{"name":"Stelton Wassersprudler","price":220,"cat":"Küche","note":"Chrom.","link":"https://www.stelton.com/de-de/products/brus-carbonator-2"},{"name":"KitchenAid Artisan Küchenmaschine","price":400,"cat":"Küche","note":"Rot, 4,7 Liter.","link":"https://www.kitchenaid.de/kuechenmaschine/mittel/859701301010/kuechenmaschine-mit-kippbarem-motorkopf-47-l-artisan-5ksm125-empire-rot"},{"name":"Cosori TurboBlaze Heißluftfritteuse","price":140,"cat":"Küche","note":"","link":"https://cosori.de/products/cosori-turboblaze-6-liter-heissluftfritteuse?variant=50085922406747"},{"name":"LG Kühlschrank","price":2800,"cat":"Küche","note":"Multi-Door, Modell GMG961EVKE.","link":"https://www.lg.com/de/kuehlschraenke-gefrierschraenke/multi-door-kuehlschraenke/gmg961evke/"},{"name":"WMF Mixer-Set mit Flasche","price":45,"cat":"Küche","note":"Silber.","link":"https://www.wmf.com/de/de/set-wmf-kult-x-mix-go-mit-0-6l-trinkflasche-3200000022-3200000032.html"},{"name":"WMF Toaster","price":75,"cat":"Küche","note":"Silber, Langschlitz.","link":"https://www.wmf.com/de/de/wmf-kuechenminis-langschlitz-toaster-3200002113.html"},{"name":"Japan goes Veggi","price":22.22,"cat":"Bücher","note":"Japanisches Kochbuch.","link":"https://www.thalia.de/shop/home/artikeldetails/A1076898225"},{"name":"Il mondo della Pasta","price":34,"cat":"Bücher","note":"Nudel-Kochbuch.","link":"https://www.thalia.de/shop/home/artikeldetails/A1076898225"},{"name":"Bake all day","price":30,"cat":"Bücher","note":"Backbuch.","link":"https://www.thalia.de/shop/home/artikeldetails/A1077222117"},{"name":"3 Teige 60 Rezepte","price":28,"cat":"Bücher","note":"Backbuch.","link":"https://www.thalia.de/shop/home/artikeldetails/A1074891522"},{"name":"Die chinesische Küche","price":44.95,"cat":"Bücher","note":"Chinesisches Kochbuch.","link":"https://www.thalia.de/shop/home/artikeldetails/A1071495378"},{"name":"Salz. Fett. Säure. Hitze.","price":42,"cat":"Bücher","note":"Grundlagen des Kochens.","link":"https://www.thalia.de/shop/home/artikeldetails/A1050360122"},{"name":"Einfach Wein","price":32,"cat":"Bücher","note":"Weinbuch.","link":"https://www.thalia.de/shop/home/artikeldetails/A1077077894"},{"name":"Vegan Fast Food","price":35,"cat":"Bücher","note":"Vegane Rezepte.","link":"https://www.amazon.com/exec/obidos/ASIN/0760375852/creativepubco-20"},{"name":"Cheers Maus","price":33.33,"cat":"Bücher","note":"Cocktailbuch.","link":"https://www.thalia.de/shop/home/artikeldetails/A1078708564"},{"name":"Casio A168WA-1YES","price":33,"cat":"Mode & Accessoires","note":"Armbanduhr.","link":"https://www.voelkner.de/products/945468/Casio-Armbanduhr-A168WA-1YES-B-x-H-36.30mm-x-38.60mm-Silber-GehaeusematerialKunstharz-Material-Armband-Edelstahl.html"},{"name":"Birkenstock Boston","price":165,"cat":"Mode & Accessoires","note":"Taupe, Größe 42, normale Passform.","link":"https://www.birkenstock.com/de/boston-soft-footbed-suede-leather/boston-suede-suedeleather-softfootbed-eva-u_46.html"},{"name":"Rappid Pace Cap","price":30,"cat":"Mode & Accessoires","note":"Lauf-Cap, schwarz.","link":"https://www.rappid.run/products/pace-cap-black"},{"name":"The North Face Quest","price":130,"cat":"Mode & Accessoires","note":"Regenjacke, Größe M, Monument Grey.","link":"https://en.zalando.de/the-north-face-quest-mono-jacket-hardshell-jacket-monument-grey-th342f0kl-c11.html"},{"name":"Another Cotton Lab T-Shirt","price":45,"cat":"Mode & Accessoires","note":"Größe M.","link":"https://anothercotton.com/collections/t-shirts/products/coastal-afterhours-t-shirt?variant=52867156246875"},{"name":"Another Cotton Lab Longsleeve","price":60,"cat":"Mode & Accessoires","note":"Größe M, schwarz.","link":"https://anothercotton.com/products/src%C2%AE-performance-longsleeve?variant=51801899958619"},{"name":"Another Cotton Lab Hoodie","price":85,"cat":"Mode & Accessoires","note":"Größe M.","link":"https://anothercotton.com/collections/hoodies/products/white-wine-society-hoodie?variant=51676683436379"},{"name":"Adidas Adilette OG Mules","price":27,"cat":"Mode & Accessoires","note":"Badelatschen, Maroon / Shadow Red, Größe 42.","link":"https://en.zalando.de/adidas-originals-adilette-og-pool-slides-maroonshadow-red-ad111a37o-o11.html"},{"name":"Geld für Rennrad oder Gravelbike","price":null,"cat":"Sport","note":"Als Geldgeschenk für ein neues Rad.","link":"","plabel":"Betrag offen"},{"name":"Arena Cobra Swipe Edge","price":100,"cat":"Sport","note":"Schwimmbrille in Emerald-Yellow-Black. Bitte unbedingt auf die Farbe achten.","link":"https://www.arenasport.com/de_de/006870-cobra-edge-swipe-gespiegelte-schwimmbrille.html"},{"name":"Schwimmrucksack","price":30,"cat":"Sport","note":"27 Liter, schwarz/gelb.","link":"https://www.decathlon.de/p/schwimmrucksack-27-l-900-schwarz-gelb/305687/c382c132c246m8548198"},{"name":"COROS Pace 3","price":230,"cat":"Sport","note":"Sportuhr.","link":"https://www.amazon.de/dp/B0D6VRD4SB"},{"name":"Polar H10","price":76,"cat":"Sport","note":"Pulsmesser, Größe M–XXL.","link":"https://www.amazon.de/dp/B07PM54P4N"},{"name":"Yoga- und Übungsmatte","price":20,"cat":"Sport","note":"190 × 80 cm, schwarz.","link":"https://www.decathlon.de/p/mp/fitness-uebungsmatte-nbr-1-5-cm-190x80-cm-rutschfest/24a19b7c-51d6-4f43-8d95-4a4df53d4d76/c1"},{"name":"Ergonomischer Stuhl","price":122,"cat":"Wohnen & Deko","note":"Songmics.","link":"https://www.amazon.de/dp/B092CRV4MZ"},{"name":"Künstliche Bambuspflanze","price":177,"cat":"Wohnen & Deko","note":"180 cm hoch.","link":"https://www.easyplants-kunstpflanzen.de/kunstpflanze-bambus-180cm.html"},{"name":"LEGO McLaren MP4/4 Ayrton Senna","price":80,"cat":"Wohnen & Deko","note":"Set 10330.","link":"https://www.lego.com/de-de/product/mclaren-mp4-4-ayrton-senna-10330"},{"name":"Trendhim Uhrenständer","price":95,"cat":"Wohnen & Deko","note":"Für zwei Uhren.","link":"https://www.trendhim.de/uhrenstander-fur-2-uhren-p.html"},{"name":"Schuhtrockner","price":31,"cat":"Wohnen & Deko","note":"Für nasse Schuhe.","link":"https://www.amazon.de/dp/B08XQY5B2T"},{"name":"Zwilling Maniküre-Pediküre-Set","price":115,"cat":"Körperpflege","note":"5-teilig, schwarz.","link":"https://zwillingbeauty.com/products/manikure-pedikure-set-5tlg-mit-nagelschere-leder-schwarz-97458-004-0"},{"name":"Mühle Rasierhobel","price":47,"cat":"Körperpflege","note":"Geschlossener Kamm, Metall, verchromt.","link":"https://www.muehle-shaving.com/TRADITIONAL-Rasierer-GRANDE/R-89-GRANDE"},{"name":"L’Occitane Rasiercreme","price":20,"cat":"Körperpflege","note":"Cade, reichhaltig.","link":"https://de.loccitane.com/cade-reichhaltige-rasiercreme-20CR150H20.html"}]</script>
 <script>
 let WISHES=JSON.parse(document.getElementById("wishdata").textContent);
 WISHES.forEach((w,i)=>w.id="w"+i);let nextId=WISHES.length;
+// Reservierung: Hier die Adresse des Google-Programms zwischen die Anführungszeichen einfügen (endet auf /exec).
+// Solange sie leer ist, gibt es keine Reservierungsknöpfe.
+const RESERVATION_URL="";
+const slug=s=>s.toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"x";
+{const seen={};WISHES.forEach(w=>{const s=slug(w.name);seen[s]=(seen[s]||0)+1;w.rid=seen[s]>1?s+"-"+seen[s]:s})}
+const THEME_DEF={bg:"#f4ebdc",card:"#fbf6ea",accent:"#4a7a5f",cat:"#fbf6ea",field:"#f4ebdc"};
+let THEME=Object.assign({},THEME_DEF);
+const AUTO_DEF={mode:"off",source:"saved",pool:[],bases:[],style:"l",rules:[]};
+let AUTO=Object.assign({},AUTO_DEF);
+let SAVED=[];
+const okHex=v=>/^#[0-9a-f]{6}$/i.test(v);
+try{const s=JSON.parse(document.getElementById("themedata").textContent);Object.keys(THEME_DEF).forEach(k=>{if(okHex(s[k]))THEME[k]=s[k]});
+  if(Array.isArray(s.saved))SAVED=s.saved.filter(x=>x&&typeof x.name==="string"&&x.colors&&Object.keys(THEME_DEF).every(k=>okHex(x.colors[k]))).map(x=>({name:x.name.slice(0,40),colors:Object.fromEntries(Object.keys(THEME_DEF).map(k=>[k,x.colors[k]]))}));if(s.auto)AUTO=sanitizeAuto(s.auto)}catch(e){}
+const lum=hex=>{const c=[1,3,5].map(i=>parseInt(hex.substr(i,2),16)/255).map(v=>v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+function applyTheme(T=THEME){
+  const r=document.documentElement.style;
+  ["bg","card","accent","cat","field"].forEach(k=>r.setProperty("--"+k,T[k]));
+  r.setProperty("--accent-ink",lum(T.accent)>.4?"#2a211a":"#fffaf0");
+  r.setProperty("--line",lum(T.bg)>.4?"#e0d3bc":"#4b4137");
+  ["bg","card","cat","field"].forEach(k=>{const l=lum(T[k])>.4;r.setProperty("--t-"+k,l?"#3a2f26":"#f6efe2");r.setProperty("--m-"+k,l?"#6f6254":"#cfc4b2")});
+}
+const hex2hsl=hex=>{const [r,g,b]=[1,3,5].map(i=>parseInt(hex.substr(i,2),16)/255);const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn,l=(mx+mn)/2,s=d===0?0:d/(1-Math.abs(2*l-1));let hu=0;if(d){if(mx===r)hu=((g-b)/d)%6;else if(mx===g)hu=(b-r)/d+2;else hu=(r-g)/d+4;hu*=60;if(hu<0)hu+=360}return [hu,s,l]};
+const hsl2hex=(hu,s,l)=>{hu=((hu%360)+360)%360;const c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs((hu/60)%2-1)),m=l-c/2;const [r,g,b]=hu<60?[c,x,0]:hu<120?[x,c,0]:hu<180?[0,c,x]:hu<240?[0,x,c]:hu<300?[x,0,c]:[c,0,x];return "#"+[r,g,b].map(v=>Math.round((v+m)*255).toString(16).padStart(2,"0")).join("")};
+function makePalette(role,base,dark){
+  const [bh,bs]=hex2hsl(base),surf=role!=="accent";
+  const s=surf?Math.min(Math.max(bs*.6,.12),.45):.3,L=!dark;
+  const P={bg:hsl2hex(bh,s,L?.90:.12),card:hsl2hex(bh,s,L?.96:.17),cat:hsl2hex(bh,s,L?.96:.19),field:hsl2hex(bh,s,L?.92:.14),accent:hsl2hex(surf?bh+120:bh,.38,L?.36:.62)};
+  P[role]=base;return P;
+}
+function sanitizeAuto(a){
+  const o={mode:"off",source:"saved",pool:[],bases:[],style:"l",rules:[]};
+  if(["off","random","date"].includes(a.mode))o.mode=a.mode;
+  if(a.source==="generated")o.source="generated";
+  if(["l","d","r"].includes(a.style))o.style=a.style;
+  if(Array.isArray(a.pool))o.pool=a.pool.filter(x=>typeof x==="string").slice(0,50);
+  if(Array.isArray(a.bases))o.bases=a.bases.filter(okHex).slice(0,12);
+  if(Array.isArray(a.rules))o.rules=a.rules.filter(r=>r&&typeof r.name==="string"&&/^\d\d-\d\d$/.test(r.from)&&/^\d\d-\d\d$/.test(r.to)).slice(0,30).map(r=>({name:r.name,from:r.from,to:r.to}));
+  return o;
+}
+function pickAuto(){
+  const A=AUTO,rnd=n=>Math.floor(Math.random()*n);
+  if(A.mode==="date"){
+    const d=new Date(),md=String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    for(const r of A.rules){
+      const x=SAVED.find(s=>s.name===r.name);if(!x)continue;
+      if(r.from<=r.to?(md>=r.from&&md<=r.to):(md>=r.from||md<=r.to))return x.colors;
+    }
+    return null;
+  }
+  if(A.mode==="random"){
+    if(A.source==="saved"){const list=SAVED.filter(s=>!A.pool.length||A.pool.includes(s.name));return list.length?list[rnd(list.length)].colors:null}
+    const base=A.bases.length?A.bases[rnd(A.bases.length)]:hsl2hex(Math.random()*360,.5,.38);
+    return makePalette("accent",base,A.style==="d"||(A.style==="r"&&Math.random()<.5));
+  }
+  return null;
+}
+const AUTOSHOWN=pickAuto();
+applyTheme(AUTOSHOWN||THEME);
 const $=id=>document.getElementById(id);
 const eur=n=>n.toLocaleString("de-DE",{style:"currency",currency:"EUR",maximumFractionDigits:0});
 const getCats=()=>[...new Set(WISHES.map(w=>w.cat))].sort((a,b)=>a.localeCompare(b,"de"));
@@ -126,26 +228,26 @@ $("chips").addEventListener("click",e=>{
   const c=b.dataset.c;active.has(c)?active.delete(c):active.add(c);drawChips();render();
 });
 
-function render(){
+function render(){drawTiles();
   const q=$("q").value.trim().toLowerCase(), s=$("sort").value;
   const [lo,hi]=range();fillBar();$("pv").textContent=(lo===0&&hi===null)?"alle Preise":eur2(lo)+" bis "+(hi===null?"unbegrenzt":eur2(hi));
   let list=WISHES.filter(w=>
     (w.price==null||(w.price>=lo&&(hi===null||w.price<=hi))) && (!active.size||active.has(w.cat)) &&
     (!q||(w.name+" "+w.cat+" "+w.note).toLowerCase().includes(q)));
   const by={asc:(a,b)=>(a.price??1e9)-(b.price??1e9),desc:(a,b)=>(b.price??-1)-(a.price??-1),name:(a,b)=>a.name.localeCompare(b.name,"de")};
-  list.sort((a,b)=>(a.done?1:0)-(b.done?1:0)||by[s](a,b));
+  list.sort(by[s]);
   $("count").textContent=list.length+" von "+WISHES.length+" Wünschen";
   $("empty").hidden=list.length>0;
   $("grid").innerHTML=list.map(w=>{
     const u=safeUrl(w.link);
-    return `<article class="gift${w.done?" done":""}">
-      ${w.done?'<span class="badge">Schon besorgt</span>':""}<h2>${esc(w.name)}</h2>
+    return `<article class="gift${cls(w)}">
+      ${badge(w)}<h2>${esc(w.name)}</h2>
       <span class="cat">${esc(w.cat)}</span>
       ${w.note?`<p class="note">${esc(w.note)}</p>`:""}
       <div class="foot">
         <div><div class="price">${w.plabel||(w.price==null?"Betrag offen":eur(w.price))}</div></div>
-        ${u&&!w.done?`<a class="shop" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Zum Shop</a>`:""}
-      </div>${editing?actions(w):""}</article>`;
+        ${u&&!blocked(w)?`<a class="shop" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Zum Shop</a>`:""}
+      </div>${resUI(w)}</article>`;
   }).join("");
 }
 $("q").addEventListener("input",render);
@@ -155,8 +257,79 @@ $("pmin").addEventListener("input",()=>{$("rmin").value=Math.min(num($("pmin").v
 $("pmax").addEventListener("input",()=>{const n=num($("pmax").value);$("rmax").value=n===null?1005:Math.min(n,1005);render()});
 $("sort").addEventListener("change",render);
 $("reset").addEventListener("click",()=>{active.clear();$("q").value="";$("pmin").value="";$("pmax").value="";$("rmin").value=0;$("rmax").value=1005;$("sort").value="asc";drawChips();render()});
-const editing=false;function actions(){return ""}
-drawChips();render();
+let STATE={},LOADED=false,OFFSET=0,busy=false,toastT;
+const CLIENT=(()=>{try{let c=localStorage.getItem("wz-client");if(!c){c=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,"0")).join("");localStorage.setItem("wz-client",c)}return c}catch(e){return Math.random().toString(36).slice(2)+Date.now().toString(36)}})();
+const nowMs=()=>Date.now()+OFFSET;
+const fmt=ms=>{const t=Math.max(0,Math.ceil(ms/1000)),m=Math.floor(t/60),s=t%60;return m+":"+String(s).padStart(2,"0")};
+function stOf(w){return w.done?{status:"bought"}:(STATE[w.rid]||null)}
+function blocked(w){const s=stOf(w);return !!s&&(s.status==="bought"||!s.mine)}
+function cls(w){const s=stOf(w);return blocked(w)?" taken":(s&&s.mine?" mine":"")}
+function badge(w){
+  const s=stOf(w);if(!s)return "";
+  if(s.status==="bought")return '<span class="badge">Schon besorgt</span>';
+  return s.mine?`<span class="badge">Für dich reserviert · <span class="cd" data-until="${s.until}">${fmt(s.until-nowMs())}</span></span>`:'<span class="badge">Reserviert</span>';
+}
+function resUI(w){
+  if(!RESERVATION_URL||!LOADED)return "";
+  const s=stOf(w),r=esc(w.rid);
+  if(!s)return `<div class="acts"><button type="button" class="btn" data-a="reserve" data-r="${r}">Reservieren</button></div>`;
+  if(s.status==="reserved"&&s.mine)return `<div class="acts"><button type="button" class="btn" data-a="buy" data-r="${r}">Gekauft</button><button type="button" class="btn sec" data-a="release" data-r="${r}">Nicht kaufen</button></div>`;
+  return "";
+}
+function toast(m){
+  let t=document.getElementById("toast");
+  if(!t){t=document.createElement("div");t.id="toast";t.setAttribute("role","status");document.body.appendChild(t)}
+  t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true},6000);
+}
+async function api(action,rid){
+  const u=new URL(RESERVATION_URL);u.searchParams.set("action",action);u.searchParams.set("client",CLIENT);if(rid)u.searchParams.set("id",rid);
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),15000);
+  try{
+    const r=await fetch(u.toString(),{signal:ctl.signal,cache:"no-store"}),j=await r.json();
+    if(j&&Array.isArray(j.items)){STATE={};j.items.forEach(x=>{STATE[x.id]=x});OFFSET=(+j.now||Date.now())-Date.now();LOADED=true}
+    return j;
+  }finally{clearTimeout(t)}
+}
+function afterApi(){const hw=document.getElementById("how");if(hw)hw.hidden=!LOADED;render()}
+async function refresh(){if(!RESERVATION_URL||document.hidden||busy)return;try{await api("list");afterApi()}catch(e){}}
+function tick(){
+  const n=nowMs();let ch=false,lost=false;
+  Object.keys(STATE).forEach(k=>{const s=STATE[k];if(s.status==="reserved"&&s.until<=n){if(s.mine)lost=true;delete STATE[k];ch=true}});
+  if(lost)toast("Deine Reservierung ist abgelaufen. Der Wunsch ist wieder frei.");
+  if(ch){render();return}
+  document.querySelectorAll(".cd").forEach(e=>{e.textContent=fmt(+e.dataset.until-n)});
+}
+$("grid").addEventListener("click",async e=>{
+  const b=e.target.closest("button[data-a]");if(!b||!RESERVATION_URL)return;
+  const a=b.dataset.a,rid=b.dataset.r;
+  if(a==="buy"&&b.dataset.arm!=="1"){b.dataset.arm="1";b.textContent="Sicher? Ja, gekauft";return}
+  b.disabled=true;busy=true;
+  try{
+    const j=await api(a,rid);
+    if(!j.ok)toast(j.error==="taken"?"Schade, dieser Wunsch ist inzwischen vergeben.":j.error==="expired"?"Deine Reservierung ist leider abgelaufen. Du kannst neu reservieren.":"Das hat nicht geklappt. Bitte versuche es noch einmal.");
+    else toast(a==="reserve"?"Reserviert. Der Wunsch ist 30 Minuten für dich gehalten.":a==="buy"?"Danke! Der Wunsch ist als gekauft markiert.":"Reservierung aufgehoben.");
+  }catch(err){toast("Keine Verbindung zum Reservierungsdienst. Bitte versuche es später noch einmal.")}
+  busy=false;afterApi();
+});
+function initReservations(){
+  if(!RESERVATION_URL)return;
+  refresh();setInterval(refresh,30000);setInterval(tick,1000);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh()});
+}
+function drawTiles(){
+  const t=$("tiles");if(!t)return;
+  const open=WISHES.filter(w=>!blocked(w));
+  const cnt=c=>{const n=open.filter(w=>c==null||w.cat===c).length;return n===0?"alles vergeben":n+(n===1?" Wunsch":" Wünsche")};
+  t.innerHTML=`<button type="button" class="tile all" data-c=""><strong>Alles</strong><span>${cnt(null)}</span></button>`+getCats().map(c=>`<button type="button" class="tile" data-c="${esc(c)}"><strong>${esc(c)}</strong><span>${cnt(c)}</span></button>`).join("");
+}
+function showHome(){$("home").hidden=false;$("listview").hidden=true;window.scrollTo(0,0)}
+function showList(cat,q){$("reset").click();if(cat)active.add(cat);if(q)$("q").value=q;$("home").hidden=true;$("listview").hidden=false;drawChips();render();window.scrollTo(0,0)}
+$("tiles").addEventListener("click",e=>{const b=e.target.closest(".tile");if(b)showList(b.dataset.c||null,"")});
+$("back").addEventListener("click",showHome);
+const goSearch=()=>{const v=$("hq").value.trim();showList(null,v);$("hq").value=""};
+$("hgo").addEventListener("click",goSearch);
+$("hq").addEventListener("keydown",e=>{if(e.key==="Enter")goSearch()});
+drawChips();render();showHome();initReservations();
 </script>
 
 
