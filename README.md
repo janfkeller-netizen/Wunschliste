@@ -13,3 +13,15 @@ Alle Wünsche stehen in `index.html` in dem Block, der mit
 - `plabel`: optionaler Preistext, zum Beispiel `"ab 999 €"`
 - `done`: `true` ergänzen, um einen Wunsch als „Schon besorgt“ auszugrauen
 - Zwischen zwei Wünschen steht ein Komma, nach dem letzten keines.
+
+## Reservierung (optional)
+
+Die Seite kann Wünsche für einen wählbaren Zeitraum (15, 30, 60 Minuten, 6, 12 oder 24 Stunden) reservieren und als gekauft markieren. Dafür braucht sie
+einen kleinen Speicher in einer Google-Tabelle (Programm: `reservierung.gs`).
+
+1. Neue Google-Tabelle anlegen, dann *Erweiterungen → Apps Script*, den Inhalt von `reservierung.gs` einfügen und speichern.
+2. *Bereitstellen → Neue Bereitstellung → Web-App*, „Ausführen als: Ich“, „Zugriff: Jeder“, bereitstellen und die Berechtigungen bestätigen.
+3. Die angezeigte Web-App-Adresse (endet auf `/exec`) in `index.html` in der Zeile `const RESERVATION_URL=""` zwischen die Anführungszeichen einfügen.
+
+Ein Wunsch lässt sich von Hand wieder freigeben, indem die zugehörige Zeile im Tabellenblatt „Reservierungen“ gelöscht wird.
+Wird der Programmcode später geändert, muss unter *Bereitstellen → Bereitstellungen verwalten* eine neue Version veröffentlicht werden.
