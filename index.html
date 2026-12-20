@@ -151,7 +151,7 @@ let WISHES=JSON.parse(document.getElementById("wishdata").textContent);
 WISHES.forEach((w,i)=>w.id="w"+i);let nextId=WISHES.length;
 // Reservierung: Hier die Adresse des Google-Programms zwischen die Anführungszeichen einfügen (endet auf /exec).
 // Solange sie leer ist, gibt es keine Reservierungsknöpfe.
-const RESERVATION_URL="";
+const RESERVATION_URL="https://script.google.com/macros/s/AKfycbwzN8_VH-cuqpCC3QFfwfMAMVW6KBrvhg3vmxWCrRKkcxxDVRe220BVKmXuarIbiBLc5w/exec";
 const slug=s=>s.toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"x";
 {const seen={};WISHES.forEach(w=>{const s=slug(w.name);seen[s]=(seen[s]||0)+1;w.rid=seen[s]>1?s+"-"+seen[s]:s})}
 const THEME_DEF={bg:"#f4ebdc",card:"#fbf6ea",accent:"#4a7a5f",cat:"#fbf6ea",field:"#f4ebdc"};
