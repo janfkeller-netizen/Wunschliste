@@ -3,5 +3,5 @@
 window.WZ_CONFIG = {
   // Adresse des Google-Programms für die Reservierung (endet auf /exec).
   // Zwischen die Anführungszeichen einfügen. Leer lassen = keine Reservierung.
-  reservationUrl: ""
+  reservationUrl: "https://script.google.com/macros/s/AKfycbwzN8_VH-cuqpCC3QFfwfMAMVW6KBrvhg3vmxWCrRKkcxxDVRe220BVKmXuarIbiBLc5w/exec"
 };
