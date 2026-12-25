@@ -21,7 +21,7 @@ einen kleinen Speicher in einer Google-Tabelle (Programm: `reservierung.gs`).
 
 1. Neue Google-Tabelle anlegen, dann *Erweiterungen → Apps Script*, den Inhalt von `reservierung.gs` einfügen und speichern.
 2. *Bereitstellen → Neue Bereitstellung → Web-App*, „Ausführen als: Ich“, „Zugriff: Jeder“, bereitstellen und die Berechtigungen bestätigen.
-3. Die angezeigte Web-App-Adresse (endet auf `/exec`) in `index.html` in der Zeile `const RESERVATION_URL=""` zwischen die Anführungszeichen einfügen.
+3. Die angezeigte Web-App-Adresse (endet auf `/exec`) in der Datei `config.js` bei `reservationUrl` zwischen die Anführungszeichen einfügen. Die `config.js` bleibt unverändert, wenn die `index.html` später ausgetauscht wird.
 
 Ein Wunsch lässt sich von Hand wieder freigeben, indem die zugehörige Zeile im Tabellenblatt „Reservierungen“ gelöscht wird.
 Wird der Programmcode später geändert, muss unter *Bereitstellen → Bereitstellungen verwalten* eine neue Version veröffentlicht werden.
